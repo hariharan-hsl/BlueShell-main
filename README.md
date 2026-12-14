@@ -51,7 +51,7 @@ Payments flow, webhooks and test-mode setup: [docs/payments.md](docs/payments.md
 
 ## Deploy (Render)
 
-`render.yaml` defines one free Render web service that runs the API and serves the frontend from the same URL.
+`render.yaml` defines one free Render web service that runs the API and serves the frontend from the same URL. Its root directory is `backend`; the build script also builds the repository-level Vite frontend. For an existing manually configured Render service, set **Root Directory** to `backend`, **Build Command** to `npm ci --omit=dev && npm run build`, and **Start Command** to `node server.js` (or sync the Blueprint).
 
 1. In MongoDB Atlas, under **Network Access**, allow `0.0.0.0/0`. Render's free tier has no fixed IP.
 2. In Render, choose **New → Blueprint** and pick this repo. Enter the secret values when asked: `MONGO_URI`, `JWT_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`.

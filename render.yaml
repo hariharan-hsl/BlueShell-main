@@ -7,9 +7,10 @@ services:
     runtime: node
     plan: free
     branch: main
+    rootDir: backend
     autoDeploy: true
-    buildCommand: npm ci && npm run build && cd backend && npm ci --omit=dev
-    startCommand: cd backend && node server.js
+    buildCommand: npm ci --omit=dev && npm run build
+    startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
