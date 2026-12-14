@@ -26,6 +26,7 @@ const BUILT_FRONTEND_DIR = path.join(FRONTEND_DIR, "dist");
 const FRONTEND_ENTRY = fs.existsSync(path.join(BUILT_FRONTEND_DIR, "index.html"))
   ? path.join(BUILT_FRONTEND_DIR, "index.html")
   : path.join(FRONTEND_DIR, "index.html");
+  
 
 /* ── Middleware ── */
 app.use(cors({ origin: "*" }));
