@@ -16,6 +16,9 @@ services:
         value: "22"
       - key: NODE_ENV
         value: production
+      # Seed sample products only when the products collection is completely empty.
+      - key: SEED_CATALOG_ON_EMPTY
+        value: "true"
       # Render's load balancer is one hop in front of the app (used by the login rate limiter)
       - key: TRUST_PROXY
         value: "1"

@@ -2,11 +2,16 @@ const config    = require("./config/env");
 const connectDB = require("./config/db");
 const app       = require("./app");
 const { expireUnpaidOrders } = require("./services/orderPayments");
+const { bootstrapCatalogIfEmpty } = require("./services/catalogBootstrap");
 
 async function start() {
   /* Fail fast on bad configuration and connect before serving database requests. */
   config.validate();
   await connectDB();
+
+  if (process.env.SEED_CATALOG_ON_EMPTY === "true") {
+    await bootstrapCatalogIfEmpty();
+  }
 
   /* Auto-cancel unpaid online orders every minute (never in tests: tests don't load server.js). */
   setInterval(() => {
