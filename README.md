@@ -54,7 +54,7 @@ Payments flow, webhooks and test-mode setup: [docs/payments.md](docs/payments.md
 `render.yaml` defines one free Render web service that runs the API and serves the frontend from the same URL. Its root directory is `backend`; the build script also builds the repository-level Vite frontend. For an existing manually configured Render service, set **Root Directory** to `backend`, **Build Command** to `npm ci --omit=dev && npm run build`, and **Start Command** to `node server.js` (or sync the Blueprint).
 
 1. In MongoDB Atlas, under **Network Access**, allow `0.0.0.0/0`. Render's free tier has no fixed IP.
-2. In Render, choose **New → Blueprint** and pick this repo. Enter the secret values when asked: `MONGO_URI`, `JWT_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`.
+2. In Render, choose **New → Blueprint** and pick this repo. Enter the secret values when asked: `MONGO_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`. `ADMIN_EMAIL` and `ADMIN_PASSWORD` create the initial admin only when no admin account exists; they never reset an existing account. For an existing manually configured service, add these variables in the Render Dashboard.
 3. In the Razorpay dashboard, register the webhook at `https://<app>.onrender.com/api/payments/razorpay/webhook`. Use the same webhook secret and the events listed in [docs/payments.md](docs/payments.md).
 
 The Render service bootstraps the sample catalog only if the products collection is completely empty. It does not drop or modify existing store data. The free service sleeps when idle, so the first request after a while takes 30–50 seconds. Never run `npm run seed` against the production database.

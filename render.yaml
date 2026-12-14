@@ -27,6 +27,10 @@ services:
         value: 7d
       - key: MONGO_URI
         sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: JWT_SECRET
         sync: false
       - key: RAZORPAY_KEY_ID
