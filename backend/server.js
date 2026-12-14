@@ -9,7 +9,7 @@ async function start() {
   config.validate();
   await connectDB();
 
-  if (process.env.SEED_CATALOG_ON_EMPTY === "true") {
+  if (process.env.SEED_CATALOG_ON_EMPTY !== "false") {
     await bootstrapCatalogIfEmpty();
   }
 
