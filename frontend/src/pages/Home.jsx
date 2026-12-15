@@ -17,12 +17,12 @@ const HOME_BRANDS = [
 ];
 
 const HOME_PROMOS = [
-  { ...HERO_BANNERS[0], title: "Mega toy sale", eyebrow: "MEGA TOY SALE", text: "Plushies and playsets for every little smile.", cta: "Shop toys", fallback: CATEGORY_ART.Toys },
-  { ...HERO_BANNERS[1], title: "Cars and vehicles", eyebrow: "TOY SALE", text: "Find the next favorite ride and playset.", cta: "Explore toys", fallback: CATEGORY_ART.Toys },
-  { ...HERO_BANNERS[2], title: "Home appliance deals", eyebrow: "HOME APPLIANCES", text: "Everyday upgrades at special prices.", cta: "Shop appliances", fallback: CATEGORY_ART["Home Appliances"] },
-  { ...HERO_BANNERS[3], title: "Fashion finds", eyebrow: "MEGA SALE", text: "Fresh styles for workdays and weekends.", cta: "Shop fashion", fallback: CATEGORY_ART.Women },
-  { ...HERO_BANNERS[4], title: "New arrivals", eyebrow: "JUST IN", text: "Discover the latest styles and tech.", cta: "See new arrivals", fallback: CATEGORY_ART.Electronics },
-  { ...HERO_BANNERS[5], title: "New season accessories", eyebrow: "NEW SEASON", text: "The finishing touches for every day.", cta: "Shop accessories", fallback: CATEGORY_ART.Accessories },
+  { ...HERO_BANNERS[0], title: "Featured deals", eyebrow: "FEATURED", text: "Don't miss the latest BlueShell offers.", cta: "Shop deals", fallback: CATEGORY_ART.Fashion },
+  { ...HERO_BANNERS[1], title: "Shop the collection", eyebrow: "SHOP NOW", text: "Fresh picks across every category.", cta: "Shop now", fallback: CATEGORY_ART.Electronics },
+  { ...HERO_BANNERS[2], title: "New arrivals", eyebrow: "JUST IN", text: "Discover the latest styles and tech.", cta: "See new arrivals", fallback: CATEGORY_ART.Electronics },
+  { ...HERO_BANNERS[3], title: "Fashion picks", eyebrow: "FASHION", text: "Fresh styles for workdays and weekends.", cta: "Shop fashion", fallback: CATEGORY_ART.Women },
+  { ...HERO_BANNERS[4], title: "Tech picks", eyebrow: "TECH", text: "The latest gadgets at great prices.", cta: "Shop mobiles", fallback: CATEGORY_ART.Mobiles },
+  { ...HERO_BANNERS[5], title: "BlueShell offers", eyebrow: "OFFERS", text: "Big savings across the store.", cta: "Shop deals", fallback: CATEGORY_ART.Accessories },
 ];
 export default function Home() {
   const { cats, featured, loading, toast } = useStore();

@@ -125,6 +125,12 @@ export const HERO_SLIDES = [
    skipped, so the hero keeps its normal slides until the art lands.
    Text is baked into these images, so they render bare (no overlay copy). */
 export const HERO_BANNERS = [
+  { image: "/banners/promo-banner-1.gif", to: "/deals",        label: "BlueShell featured deals promo" },
+  { image: "/banners/promo-banner-2.gif", to: "/shop",         label: "BlueShell shop promo" },
+  { image: "/banners/promo-banner-3.gif", to: "/new-arrivals", label: "BlueShell new arrivals promo" },
+  { image: "/banners/promo-banner-4.gif", to: "/shop?cat=Women", label: "BlueShell fashion promo" },
+  { image: "/banners/promo-banner-5.gif", to: "/shop?cat=Mobiles", label: "BlueShell tech promo" },
+  { image: "/banners/promo-banner-6.gif", to: "/deals",        label: "BlueShell offers promo" },
   { image: "/banners/mega-toy-sale.png",  to: "/shop?cat=Toys", label: "Mega toy sale — plushies, teddy bears and playsets" },
   { image: "/banners/toys-sale.png",        to: "/shop?cat=Toys",  label: "Mega toy sale — cars & vehicles collection" },
   { image: "/banners/appliances-sale.png",  to: "/shop?cat=Home Appliances", label: "Christmas mega sale — home appliances" },

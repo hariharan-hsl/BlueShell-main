@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import { useStore } from "../store";
-import { HERO_SLIDES } from "../lib";
+import { HERO_SLIDES, HERO_BANNERS } from "../lib";
 
 const SLIDE_INTERVAL_MS = 3000;
 
@@ -18,12 +18,13 @@ const TICKER_ITEMS = [
   "🏷️ Extra 10% Off with Code BLUESHELL10",
 ];
 
-/* Full-bleed hero carousel: CMS banners first, curated slides as fallback. */
+/* Full-bleed hero carousel: CMS banners first, local banner images (incl. GIFs) next, curated slides as fallback. */
 export default function HeroSlider() {
   const { banners } = useStore();
+  const localBanners = HERO_BANNERS.map(b => ({ ...b, bare: true, title: b.label || "" }));
   const base = banners.length
     ? banners.map(b => ({ ...b, title: String(b.title || "").replace(/\n/g, " ") }))
-    : HERO_SLIDES;
+    : (localBanners.length ? localBanners : HERO_SLIDES);
   const slides = base;
 
   const [index, setIndex] = useState(0);
