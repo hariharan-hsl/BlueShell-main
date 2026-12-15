@@ -83,8 +83,10 @@ Set this public variable in **Project Settings → Environment Variables** (Prod
 Use `render.yaml` (Blueprint) or configure the existing service manually:
 
 - Root Directory: `backend`
-- Build Command: `npm ci --omit=dev && npm run build` — install prod deps, then a backend-only smoke check (no frontend build; Vercel builds that)
+- Build Command: `npm ci --omit=dev && npm run build` — install prod deps, then a no-op build (plain JS needs no compilation; Vercel builds the frontend)
 - Start Command: `node server.js`
+
+> ⚠️ Copy the Build Command **exactly** — no leading `:` or other prefix. In a shell, `:` is a no-op, so `: npm ci ... && npm run build` skips the install, leaves `node_modules` empty, and fails with `Cannot find module 'express'`. If you configure the service manually in the Render Dashboard rather than syncing the Blueprint, make sure the field matches the command above.
 - Health Check Path: `/api/health` (returns `503` while the database is disconnected)
 
 Private variables, set in the Render Dashboard: `MONGO_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `CORS_ORIGIN`. Set `CORS_ORIGIN` to your Vercel origin(s), e.g. `https://your-app.vercel.app` (comma-separate multiple). Localhost dev origins are allowed automatically. `TRUST_PROXY=1`, `NODE_VERSION=22`, `NODE_ENV=production` and `JWT_EXPIRES_IN=7d` come from the Blueprint.

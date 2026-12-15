@@ -10,6 +10,8 @@ services:
     branch: main
     rootDir: backend
     autoDeploy: true
+    # IMPORTANT: no leading ':' — a bare ':' is a shell no-op and silently skips npm ci,
+    # leaving node_modules empty (express will then be "not found").
     buildCommand: npm ci --omit=dev && npm run build
     startCommand: node server.js
     healthCheckPath: /api/health
