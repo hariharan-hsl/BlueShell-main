@@ -2,44 +2,17 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import { useStore } from "../store";
-import { HERO_SLIDES, HERO_BANNERS } from "../lib";
+import { HERO_SLIDES } from "../lib";
 
 const SLIDE_INTERVAL_MS = 3000;
 
-/* Full-bleed hero: crossfading slides, Ken-Burns zoom, autoplay with a
-   progress bar, arrows, dots and swipe support.
-   Drop-in artwork from public/banners/ is probed once and prepended to
-   the rotation as bare slides (their copy is baked into the image). */
+/* Full-bleed hero carousel: CMS banners first, curated slides as fallback. */
 export default function HeroSlider() {
   const { banners } = useStore();
-  const [local, setLocal] = useState([]);
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      HERO_BANNERS.map(b => new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve(b);
-        img.onerror = () => resolve(null);
-        img.src = b.image;
-      }))
-    ).then(list => { if (alive) setLocal(list.filter(Boolean)); });
-    return () => { alive = false; };
-  }, []);
-
-  useEffect(() => {
-    HERO_BANNERS.forEach(b => {
-      const img = new Image();
-      img.src = b.image;
-    });
-  }, []);
-
   const base = banners.length
     ? banners.map(b => ({ ...b, title: String(b.title || "").replace(/\n/g, " ") }))
     : HERO_SLIDES;
-  const slides = local.length
-    ? local.map(b => ({ ...b, bare: true }))
-    : base;
+  const slides = base;
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);

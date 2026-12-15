@@ -4,9 +4,10 @@ import Icon from "../components/Icon";
 import HeroSlider from "../components/HeroSlider";
 import Reveal from "../components/Reveal";
 import ProductGrid from "../components/ProductGrid";
+import PromoTile from "../components/PromoTile";
 import LazyImage from "../components/LazyImage";
 import { useStore } from "../store";
-import { brandLogoSrc, CATEGORY_ART, EDITORIAL } from "../lib";
+import { HERO_BANNERS, brandLogoSrc, CATEGORY_ART, EDITORIAL } from "../lib";
 
 const HOME_BRANDS = [
   "Apple", "Samsung", "Google", "OnePlus", "Motorola", "Xiaomi",
@@ -14,6 +15,14 @@ const HOME_BRANDS = [
   "Nike", "Adidas", "Puma", "Lenovo", "IKEA", "Garmin", "Fitbit", "Zara",
 ];
 
+const HOME_PROMOS = [
+  { ...HERO_BANNERS[0], title: "Mega toy sale", eyebrow: "MEGA TOY SALE", text: "Plushies and playsets for every little smile.", cta: "Shop toys", fallback: CATEGORY_ART.Toys },
+  { ...HERO_BANNERS[1], title: "Cars and vehicles", eyebrow: "TOY SALE", text: "Find the next favorite ride and playset.", cta: "Explore toys", fallback: CATEGORY_ART.Toys },
+  { ...HERO_BANNERS[2], title: "Home appliance deals", eyebrow: "HOME APPLIANCES", text: "Everyday upgrades at special prices.", cta: "Shop appliances", fallback: CATEGORY_ART["Home Appliances"] },
+  { ...HERO_BANNERS[3], title: "Fashion finds", eyebrow: "MEGA SALE", text: "Fresh styles for workdays and weekends.", cta: "Shop fashion", fallback: CATEGORY_ART.Women },
+  { ...HERO_BANNERS[4], title: "New arrivals", eyebrow: "JUST IN", text: "Discover the latest styles and tech.", cta: "See new arrivals", fallback: CATEGORY_ART.Electronics },
+  { ...HERO_BANNERS[5], title: "New season accessories", eyebrow: "NEW SEASON", text: "The finishing touches for every day.", cta: "Shop accessories", fallback: CATEGORY_ART.Accessories },
+];
 export default function Home() {
   const { cats, featured, loading, toast } = useStore();
   const featuredEight = featured.slice(0, 8);
@@ -37,6 +46,18 @@ export default function Home() {
               <b>{c}</b>
             </Link>
           ))}
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="home-promo-section" aria-label="Current promotions">
+        <div className="strip-head">
+          <div>
+            <span className="eyebrow">BLUESHELL CAMPAIGNS</span>
+            <h2 className="brand-title">Shop by campaign</h2>
+          </div>
+        </div>
+        <div className="promo-strip">
+          {HOME_PROMOS.map(tile => <PromoTile tile={tile} key={tile.image} />)}
         </div>
       </Reveal>
 

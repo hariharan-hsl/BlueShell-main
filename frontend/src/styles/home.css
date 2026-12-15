@@ -220,12 +220,14 @@
 .circle-card b { font-size: 12.5px; color: #23344f; text-align: center; }
 .circle-card:hover b { color: var(--blue); }
 
-/* ── Small promo banners ── */
+/* Small homepage campaign banners */
+.home-promo-section { padding-top: 44px; }
+.home-promo-section .strip-head { margin-bottom: 16px; }
 .promo-strip {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding-top: 44px;
+  padding-top: 0;
 }
 .promo-tile {
   position: relative;
@@ -307,20 +309,24 @@
 .promo-tile.has-copy .promo-tile-go { display: none; }
 
 @media (max-width: 900px) {
-  .promo-strip { grid-template-columns: 1fr 1fr; }
-  .promo-tile--wide { grid-column: 1 / -1; }
+  .promo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .promo-strip { grid-template-columns: 1fr; gap: 12px; }
-  .promo-tile { min-height: 148px; }
+  .promo-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .promo-strip::-webkit-scrollbar { display: none; }
+  .promo-tile { flex: 0 0 82%; min-height: 148px; scroll-snap-align: start; }
   .promo-tile-copy { max-width: 100%; padding: 18px 20px; }
-  /* copy stretches further across the tile on phones — widen the scrim */
   .promo-tile::before {
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.86) 62%, rgba(255, 255, 255, 0.6) 100%);
   }
 }
-
-/* ── Infinite brand logos ── */
 .brand-block { padding-top: 48px; overflow: hidden; }
 .brand-heading { text-align: center; margin-bottom: 20px; }
 .brand-title { margin: 7px 0 0; font-size: clamp(21px, 2.4vw, 28px); color: #12233f; }
