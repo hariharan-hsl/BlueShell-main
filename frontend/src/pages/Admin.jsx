@@ -134,8 +134,12 @@ export default function Admin() {
     const form = e.currentTarget;
     const fd = new FormData(form);
     const body = Object.fromEntries(fd);
-    for (const k of ["price", "oldPrice", "discount", "stock", "rating", "reviews", "displayOrder"])
-      if (body[k] !== undefined && body[k] !== "") body[k] = Number(body[k]);
+    for (const [key, value] of Object.entries(body))
+      if (typeof value === "string") body[key] = value.trim();
+    for (const k of ["price", "oldPrice", "discount", "stock", "rating", "reviews", "displayOrder"]) {
+      if (body[k] === "") delete body[k];
+      else if (body[k] !== undefined) body[k] = Number(body[k]);
+    }
     try {
       const endpoint = modal.id ? `/${tab}/${modal.id}` : `/${tab}`;
       await request(endpoint, { method: modal.id ? "PUT" : "POST", body: JSON.stringify(body) });

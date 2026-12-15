@@ -39,7 +39,11 @@ export async function request(path, options = {}) {
     },
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.message || "Something went wrong. Please try again.");
+  if (!res.ok) {
+    const message = json.message || "Something went wrong. Please try again.";
+    const details = Array.isArray(json.errors) ? json.errors.filter(Boolean) : [];
+    throw new Error(details.length ? `${message}: ${details.join("; ")}` : message);
+  }
   return json?.data ?? json;
 }
 

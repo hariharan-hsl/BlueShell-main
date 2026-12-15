@@ -105,10 +105,16 @@ export function StoreProvider({ children }) {
     () => [...new Set([...categories.map(c => c.name || c), ...products.map(p => p.category)])].filter(Boolean),
     [categories, products]
   );
-  const featured = useMemo(
-    () => [...products].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 8),
-    [products]
-  );
+  const featured = useMemo(() => {
+    const newest = [...products]
+      .sort((a, b) => (Date.parse(b.createdAt || "") || 0) - (Date.parse(a.createdAt || "") || 0))
+      .slice(0, 2);
+    const newestSet = new Set(newest);
+    const popular = [...products]
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+      .filter(product => !newestSet.has(product));
+    return [...newest, ...popular].slice(0, 8);
+  }, [products]);
   const cartCount = useMemo(() => cart.reduce((n, item) => n + Number(item.qty || 0), 0), [cart]);
   const wished = useCallback(id => wishlist.includes(String(id)), [wishlist]);
 

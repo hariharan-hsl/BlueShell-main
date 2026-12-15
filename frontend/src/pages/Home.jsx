@@ -80,7 +80,7 @@ export default function Home() {
         <div className="section-title">
           <div>
             <span className="eyebrow">THE GOOD STUFF</span>
-            <h2>Popular right now</h2>
+            <h2>New and popular</h2>
           </div>
           <Link className="text-link" to="/shop">View everything <Icon name="arrow" size={16} /></Link>
         </div>
