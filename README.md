@@ -54,6 +54,13 @@ Payments flow, webhooks and test-mode setup: [docs/payments.md](docs/payments.md
 
 Both apps are deployed from this single repository, but independently. The existing MongoDB Atlas database is untouched — nothing is migrated or reset.
 
+**Build and start commands (both services):**
+
+| Service | Install | Build | Start |
+|---|---|---|---|
+| Frontend (Vercel) | `npm ci` | `npm run build` (→ `frontend/dist`) | Vercel has **no start command** for static output. `npm start` runs `vite preview` locally to inspect the built bundle. |
+| Backend (Render) | `npm ci --omit=dev` | `npm run build` (module-load smoke check) | `node server.js` |
+
 ### Frontend on Vercel
 
 Import the repo with **Root Directory: `.`** (the repository root — the frontend `package.json`, `vite.config.mjs` and `vercel.json` all live there). `vercel.json` supplies:
@@ -76,7 +83,7 @@ Set this public variable in **Project Settings → Environment Variables** (Prod
 Use `render.yaml` (Blueprint) or configure the existing service manually:
 
 - Root Directory: `backend`
-- Build Command: `npm ci --omit=dev` (no frontend build — Vercel does that now)
+- Build Command: `npm ci --omit=dev && npm run build` — install prod deps, then a backend-only smoke check (no frontend build; Vercel builds that)
 - Start Command: `node server.js`
 - Health Check Path: `/api/health` (returns `503` while the database is disconnected)
 
