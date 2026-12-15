@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import ProductGrid from "../components/ProductGrid";
@@ -21,6 +22,7 @@ function BrandFilter({ brand, count, active, onClick }) {
     <button
       className={`brand-filter ${active ? "active" : ""} ${src ? "" : "no-logo"}`}
       onClick={onClick}
+      aria-pressed={active}
       title={brand}
       type="button"
     >
@@ -42,12 +44,89 @@ function BrandFilter({ brand, count, active, onClick }) {
   );
 }
 
+/* The filter controls themselves. Shared by the desktop sidebar and the
+   mobile bottom sheet so the two can never drift apart functionally. */
+function FilterPanel({ category, cats, brand, brandList, catProducts, priceMax, products,
+                      showBrands, setCategory, setBrand, setPriceMax, clearAll }) {
+  return (
+    <>
+      <div className="filter-title">
+        <b><Icon name="filter" size={14} /> Refine your picks</b>
+        <button type="button" onClick={clearAll}>Clear all</button>
+      </div>
+      <div className="filter-block">
+        <b><Icon name="grid" size={14} /> Category</b>
+        <button
+          type="button"
+          className={category === "All" ? "selected" : ""}
+          aria-pressed={category === "All"}
+          onClick={() => setCategory("All")}
+        >
+          All products <span>{products.length}</span>
+        </button>
+        {cats.map(c => (
+          <button
+            key={c}
+            type="button"
+            className={category === c ? "selected" : ""}
+            aria-pressed={category === c}
+            onClick={() => setCategory(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      {showBrands && (
+        <div className="filter-block">
+          <b><Icon name="tag" size={14} /> Brand</b>
+          <button
+            type="button"
+            className={brand ? "" : "selected"}
+            aria-pressed={!brand}
+            onClick={() => setBrand("")}
+          >
+            All brands <span>{catProducts.length}</span>
+          </button>
+          {brandList.map(b => (
+            <button
+              key={b.name}
+              type="button"
+              className={brand === b.name ? "selected" : ""}
+              aria-pressed={brand === b.name}
+              onClick={() => setBrand(brand === b.name ? "" : b.name)}
+            >
+              {b.name} <span>{b.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="filter-block price-filter">
+        <b><Icon name="percent" size={14} /> Price range</b>
+        <input
+          type="range"
+          aria-label="Maximum price"
+          min="500"
+          max="200000"
+          step="500"
+          value={priceMax}
+          onChange={e => setPriceMax(Number(e.target.value))}
+        />
+        <small>Up to {money(priceMax)}</small>
+      </div>
+      <Link to="/account#wishlist" className="filter-wish">
+        <Icon name="heartOutline" size={16} /> Your wishlist <Icon name="chevron" size={14} />
+      </Link>
+    </>
+  );
+}
+
 export default function Shop({ mode = "shop" }) {
   const { products, cats, loading } = useStore();
   const [params, setParams] = useSearchParams();
   const [sort, setSort] = useState("featured");
   const [priceMax, setPriceMax] = useState(200000);
   const [brand, setBrand] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const query = params.get("q") || "";
   const category = params.get("cat") || "All";
@@ -70,6 +149,15 @@ export default function Shop({ mode = "shop" }) {
     next.delete("q");
     setParams(next, { replace: true });
   };
+  const clearAll = () => { setCategory("All"); setBrand(""); setPriceMax(200000); };
+
+  /* Escape closes the mobile filter sheet; restore on unmount. */
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    const onKey = e => { if (e.key === "Escape") setFiltersOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [filtersOpen]);
 
   /* Category-only slice — hero stats and brand counts ignore the
      brand selection so the rail never lies about what's in stock. */
@@ -108,6 +196,13 @@ export default function Shop({ mode = "shop" }) {
     if (sort === "newest") result.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     return result;
   }, [products, mode, category, brand, query, sort, priceMax]);
+
+  const activeFilterCount = (category !== "All" ? 1 : 0) + (brand ? 1 : 0) + (priceMax < 200000 ? 1 : 0);
+  const panelProps = {
+    category, cats, brand, brandList, catProducts, priceMax, products,
+    showBrands: isStore && brandList.length > 1,
+    setCategory, setBrand, setPriceMax, clearAll,
+  };
 
   /* ── Store hero pieces ── */
   const heroImage = (CATEGORY_ART[category] || CATEGORY_ART.Fashion).replace("w=800", "w=1600");
@@ -176,6 +271,7 @@ export default function Shop({ mode = "shop" }) {
               <button
                 type="button"
                 className={`brand-filter brand-filter--all ${brand ? "" : "active"}`}
+                aria-pressed={!brand}
                 onClick={() => setBrand("")}
               >
                 <Icon name="grid" size={15} />
@@ -227,59 +323,68 @@ export default function Shop({ mode = "shop" }) {
         </label>
       </div>
 
+      {/* Mobile: a single touch-friendly button opens the filter sheet. */}
+      <div className="mobile-filter-bar">
+        <button
+          type="button"
+          className="mobile-filter-btn"
+          onClick={() => setFiltersOpen(true)}
+          aria-expanded={filtersOpen}
+          aria-controls="filter-sheet"
+        >
+          <Icon name="filter" size={18} />
+          <span>Filters</span>
+          {activeFilterCount > 0 && <i className="filter-count">{activeFilterCount}</i>}
+        </button>
+        <span className="mobile-filter-summary">{loading ? "…" : `${list.length} items`}</span>
+      </div>
+
       <div className="listing-layout">
         <aside className="filters">
-          <div className="filter-title">
-            <b>Refine your picks</b>
-            <button onClick={() => { setCategory("All"); setBrand(""); setPriceMax(200000); }}>Clear all</button>
-          </div>
-          <div className="filter-block">
-            <b>Category</b>
-            <button className={category === "All" ? "selected" : ""} onClick={() => setCategory("All")}>
-              All products <span>{products.length}</span>
-            </button>
-            {cats.map(c => (
-              <button key={c} className={category === c ? "selected" : ""} onClick={() => setCategory(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-          {isStore && brandList.length > 1 && (
-            <div className="filter-block">
-              <b>Brand</b>
-              <button className={brand ? "" : "selected"} onClick={() => setBrand("")}>
-                All brands <span>{catProducts.length}</span>
-              </button>
-              {brandList.map(b => (
-                <button
-                  key={b.name}
-                  className={brand === b.name ? "selected" : ""}
-                  onClick={() => setBrand(brand === b.name ? "" : b.name)}
-                >
-                  {b.name} <span>{b.count}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="filter-block price-filter">
-            <b>Price range</b>
-            <input
-              type="range"
-              min="500"
-              max="200000"
-              step="500"
-              value={priceMax}
-              onChange={e => setPriceMax(Number(e.target.value))}
-            />
-            <small>Up to {money(priceMax)}</small>
-          </div>
-          <Link to="/account#wishlist" className="filter-wish">
-            <Icon name="heartOutline" size={16} /> Your wishlist <Icon name="chevron" size={14} />
-          </Link>
+          <FilterPanel {...panelProps} />
         </aside>
 
         <ProductGrid products={list} loading={loading} />
       </div>
+
+      {/* Portal to <body>: .route-stage has a CSS transform, which would
+          otherwise become the containing block for position:fixed and push
+          the sheet off-screen. */}
+      {filtersOpen && createPortal(
+        <div
+          className="filter-sheet"
+          id="filter-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter products"
+          onClick={e => { if (e.target === e.currentTarget) setFiltersOpen(false); }}
+        >
+          <div className="filter-sheet-panel">
+            <div className="filter-sheet-head">
+              <b><Icon name="filter" size={17} /> Filters
+                {activeFilterCount > 0 && <i className="filter-count">{activeFilterCount}</i>}
+              </b>
+              <button
+                type="button"
+                className="filter-sheet-close"
+                aria-label="Close filters"
+                onClick={() => setFiltersOpen(false)}
+              >
+                <Icon name="close" size={20} />
+              </button>
+            </div>
+            <div className="filter-sheet-body">
+              <FilterPanel {...panelProps} />
+            </div>
+            <div className="filter-sheet-foot">
+              <button type="button" className="filter-sheet-done" onClick={() => setFiltersOpen(false)}>
+                Show {loading ? "results" : `${list.length} results`}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </main>
   );
 }
