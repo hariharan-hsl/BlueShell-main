@@ -183,13 +183,13 @@ const art = c => CATEGORY_ART[c] || CATEGORY_ART.Fashion;
 
 export const STORE_BANNERS = {
   Toys:             { image: "/banners/mega-toy-sale.png", fallback: art("Toys"), eyebrow: "MEGA TOY SALE", title: "Plushies & cuddly friends", text: "Soft, gift-ready plush toys for every little smile.", cta: "Shop plush toys", to: "/shop?cat=Toys" },
-  Sports:           { image: "/banners/gym-fitness.jpg",   fallback: art("Sports"),           eyebrow: "GYM & FITNESS",      title: "Premium workout gear",   text: "Training essentials at up to 40% off.",        cta: "Shop sports",    to: "/shop?cat=Sports" },
-  Books:            { image: "/banners/books-sale.jpg",    fallback: art("Books"),            eyebrow: "MEGA BOOK SALE",     title: "Bestsellers & new releases", text: "Buy 2, get 1 free across the store.",   cta: "Shop books",     to: "/shop?cat=Books" },
-  Toys:             { image: "/banners/toys-sale.jpg",     fallback: art("Toys"),             eyebrow: "MEGA TOY SALE",      title: "Cars & vehicles collection", text: "Ride-ons, racers and building sets up to 35% off.", cta: "Shop toys", to: "/shop?cat=Toys" },
-  "Home Appliances": { image: "/banners/appliances-sale.jpg", fallback: art("Home Appliances"), eyebrow: "MEGA APPLIANCE SALE", title: "Kitchen & laundry event", text: "Washers, microwaves and combos up to 30% off.", cta: "Shop appliances", to: "/shop?cat=Home%20Appliances" },
-  Women:            { image: "/banners/fashion-sale.jpg",  fallback: art("Women"),            eyebrow: "MEGA SALE",          title: "Men's & women's fashion", text: "The season's most-loved fits, now up to 50% off.", cta: "Shop fashion", to: "/shop?cat=Women" },
-  Dresses:          { image: "/banners/fashion-sale.jpg",  fallback: art("Dresses"),          eyebrow: "MEGA SALE",          title: "Dress collections",      text: "Sundresses to cocktail lace — up to 50% off.",  cta: "Shop dresses",  to: "/shop?cat=Dresses" },
-  Accessories:      { image: "/banners/season-sale.jpg",   fallback: art("Accessories"),      eyebrow: "NEW SEASON",         title: "Everyday accessories",   text: "Watches, bags and shades to finish the look.",  cta: "Shop accessories", to: "/shop?cat=Accessories" },
+  Sports:           { image: "/banners/gym-fitness.png",   fallback: art("Sports"),           eyebrow: "GYM & FITNESS",      title: "Premium workout gear",   text: "Training essentials at up to 40% off.",        cta: "Shop sports",    to: "/shop?cat=Sports" },
+  Books:            { image: "/banners/books-sale.png",    fallback: art("Books"),            eyebrow: "MEGA BOOK SALE",     title: "Bestsellers & new releases", text: "Buy 2, get 1 free across the store.",   cta: "Shop books",     to: "/shop?cat=Books" },
+  Toys:             { image: "/banners/toys-sale.png",     fallback: art("Toys"),             eyebrow: "MEGA TOY SALE",      title: "Cars & vehicles collection", text: "Ride-ons, racers and building sets up to 35% off.", cta: "Shop toys", to: "/shop?cat=Toys" },
+  "Home Appliances": { image: "/banners/appliances-sale.png", fallback: art("Home Appliances"), eyebrow: "MEGA APPLIANCE SALE", title: "Kitchen & laundry event", text: "Washers, microwaves and combos up to 30% off.", cta: "Shop appliances", to: "/shop?cat=Home%20Appliances" },
+  Women:            { image: "/banners/fashion-sale.png",  fallback: art("Women"),            eyebrow: "MEGA SALE",          title: "Men's & women's fashion", text: "The season's most-loved fits, now up to 50% off.", cta: "Shop fashion", to: "/shop?cat=Women" },
+  Dresses:          { image: "/banners/fashion-sale.png",  fallback: art("Dresses"),          eyebrow: "MEGA SALE",          title: "Dress collections",      text: "Sundresses to cocktail lace — up to 50% off.",  cta: "Shop dresses",  to: "/shop?cat=Dresses" },
+  Accessories:      { image: "/banners/season-sale.png",   fallback: art("Accessories"),      eyebrow: "NEW SEASON",         title: "Everyday accessories",   text: "Watches, bags and shades to finish the look.",  cta: "Shop accessories", to: "/shop?cat=Accessories" },
 };
 
 export const storeBanner = cat =>
@@ -208,7 +208,7 @@ export const storeBanner = cat =>
    entry was HEAD-verified; anything else returns null → letter badge),
    or a local file for our own mark. */
 const BRAND_LOGOS = {
-  blueshell: ["/favicon.svg"],
+  realme: ["realme", "FEA500"], poco: ["poco", "FFEE05"], nothing: ["nothing", "111111"],
   apple: ["apple", "111111"], samsung: ["samsung", "1428A0"], google: ["google", "4285F4"],
   oneplus: ["oneplus", "F50514"], motorola: ["motorola", "0057B8"], xiaomi: ["xiaomi", "FF6900"],
   sony: ["sony", "111111"], lg: ["lg", "A50034"], hp: ["hp", "0096D6"], dell: ["dell", "007DB8"],

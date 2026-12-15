@@ -6,6 +6,18 @@ import { HERO_SLIDES } from "../lib";
 
 const SLIDE_INTERVAL_MS = 3000;
 
+/* Promotional ticker messages shown along the bottom of the hero */
+const TICKER_ITEMS = [
+  "⚡ BlueShell Days — Up to 60% Off Sitewide",
+  "🎁 Free Gift on Orders Over ₹2,499",
+  "🛒 Buy 1 Get 1 — 40% Off Selected Toys",
+  "🚚 Free Delivery on Orders Over ₹999",
+  "✨ New Arrivals Every Week — Shop Fresh Styles",
+  "💳 No-Cost EMI on Orders Above ₹4,999",
+  "🔄 Easy 7-Day Returns — No Questions Asked",
+  "🏷️ Extra 10% Off with Code BLUESHELL10",
+];
+
 /* Full-bleed hero carousel: CMS banners first, curated slides as fallback. */
 export default function HeroSlider() {
   const { banners } = useStore();
@@ -116,6 +128,22 @@ export default function HeroSlider() {
           </div>
         </>
       )}
+
+      {/* ── Promotional ticker strip ── */}
+      <div className="hero-ticker" aria-label="Promotions">
+        <div className="hero-ticker-track" aria-hidden="true">
+          {[0, 1].map(copy => (
+            <div className="hero-ticker-group" key={copy}>
+              {TICKER_ITEMS.map((item, i) => (
+                <span className="hero-ticker-item" key={`${copy}-${i}`}>
+                  {item}
+                  <span className="hero-ticker-dot" aria-hidden="true" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

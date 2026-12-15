@@ -6,11 +6,12 @@ import Reveal from "../components/Reveal";
 import ProductGrid from "../components/ProductGrid";
 import PromoTile from "../components/PromoTile";
 import LazyImage from "../components/LazyImage";
+import StoreAmbassador from "../components/StoreAmbassador";
 import { useStore } from "../store";
 import { HERO_BANNERS, brandLogoSrc, CATEGORY_ART, EDITORIAL } from "../lib";
 
 const HOME_BRANDS = [
-  "Apple", "Samsung", "Google", "OnePlus", "Motorola", "Xiaomi",
+  "Apple", "Samsung", "Google", "OnePlus", "Motorola", "Xiaomi", "Realme", "POCO", "Nothing",
   "Sony", "LG", "HP", "Dell", "JBL", "Bose", "Meta", "DJI",
   "Nike", "Adidas", "Puma", "Lenovo", "IKEA", "Garmin", "Fitbit", "Zara",
 ];
@@ -30,6 +31,11 @@ export default function Home() {
   return (
     <main className="page-wrap home-wrap">
       <HeroSlider />
+
+      {/* ── Store Ambassador ── */}
+      <Reveal as="section" aria-label="Store guide">
+        <StoreAmbassador />
+      </Reveal>
 
       {/* ── Category circles ── */}
       <Reveal as="section" className="category-strip">
