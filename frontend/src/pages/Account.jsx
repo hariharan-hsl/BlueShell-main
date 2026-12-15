@@ -21,7 +21,7 @@ export default function Account() {
   const [profile, setProfile] = useState(null);
   const [coupon, setCoupon] = useState("");
   const [applied, setApplied] = useState("");
-  const [payment, setPayment] = useState("COD");
+  const [payment, setPayment] = useState("Online");
   const [onlineEnabled, setOnlineEnabled] = useState(false);
   const [tracked, setTracked] = useState(null);
   const [trackId, setTrackId] = useState("");
