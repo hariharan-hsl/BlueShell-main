@@ -2,6 +2,7 @@ const path           = require("path");
 const fs             = require("fs");
 const express        = require("express");
 const cors           = require("cors");
+const mongoose       = require("mongoose");
 const productRoutes  = require("./routes/productRoutes");
 const authRoutes     = require("./routes/authRoutes");
 const orderRoutes    = require("./routes/orderRoutes");
@@ -28,8 +29,34 @@ const FRONTEND_ENTRY = fs.existsSync(path.join(BUILT_FRONTEND_DIR, "index.html")
   : path.join(FRONTEND_DIR, "index.html");
   
 
-/* ── Middleware ── */
-app.use(cors({ origin: "*" }));
+/* ── Middleware ──
+   Cross-origin calls come from the Vercel storefront. CORS_ORIGIN is a
+   comma-separated allowlist of production origins; localhost dev origins are
+   always allowed. When it is unset we keep the legacy "allow all" behaviour so
+   the old single-origin (Express serves the frontend) deployment still works.
+   Auth is a Bearer token in localStorage, not a cookie, so credentials stay
+   off — no wildcard + credentials combination. */
+const DEV_ORIGINS = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+];
+app.use(cors({
+  origin(origin, callback) {
+    /* No Origin header: Razorpay webhook, health probes, curl, server-to-server. */
+    if (!origin) return callback(null, true);
+    const allowed = config.corsOrigins;
+    if (allowed.length === 0 || allowed.includes(origin) || DEV_ORIGINS.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin ${origin} not allowed by CORS`));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: false,
+  optionsSuccessStatus: 204,
+}));
 /* Razorpay webhook needs the exact raw bytes for its signature: mount before express.json() */
 app.use("/api/payments/razorpay/webhook", express.raw({ type: "application/json", limit: "1mb" }), razorpayRoutes.webhookRouter);
 app.use(express.json({ limit: "5mb" }));
@@ -70,9 +97,23 @@ app.use("/api/settings",   settingsRoutes);
 app.use("/api/customers",  ...adminOnly, customerRoutes);
 app.use("/api/admin",      ...adminOnly, adminRoutes);
 
-/* ── Health check ── */
+/* ── Health check (readiness) ──
+   Never report success while the database is unavailable: a 200 here tells
+   Render and load balancers that the app can serve real requests. */
 const health = (req, res) => {
-  res.json({ success: true, message: "BlueShell API is running 🚀", version: "2.0.0" });
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      success: false,
+      message: "Service unavailable: database not connected",
+      db: "disconnected",
+    });
+  }
+  res.json({
+    success: true,
+    message: "BlueShell API is running 🚀",
+    version: "2.0.0",
+    db: "connected",
+  });
 };
 app.get("/api", health);
 app.get("/api/health", health);

@@ -41,6 +41,16 @@ const config = {
     return Number(raw);
   },
 
+  /* Comma-separated production origins allowed to call this API (the Vercel
+     storefront). Empty means "allow all", which preserves the legacy
+     same-origin deployment where Express also served the frontend. */
+  get corsOrigins() {
+    return (process.env.CORS_ORIGIN || "")
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+  },
+
   /* Razorpay is optional: without both keys, online payment is disabled and COD still works */
   get razorpay() {
     const keyId         = process.env.RAZORPAY_KEY_ID || "";

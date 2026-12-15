@@ -18,9 +18,9 @@ npm install
 npm run dev
 ```
 
-The storefront is available at `http://localhost:5173`. The existing account and admin pages continue to be served by Express at `http://localhost:5000`.
+The storefront (including account and admin pages) is available at `http://localhost:5173`. Vite proxies `/api` to the Express server on port 5000, so `VITE_API_URL` is not needed locally.
 
-For a production build, run `npm run build` at the repository root. The Express app serves the generated `frontend/dist` storefront, then the legacy account and admin pages.
+For a local production build, run `npm run build` at the repository root (output: `frontend/dist`).
 
 The API setup details are below.
 
@@ -42,6 +42,7 @@ Set in `backend/.env` (never commit it). See `backend/.env.example`.
 | `JWT_SECRET` | Token signing secret: at least 32 random characters. Required. Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. |
 | `JWT_EXPIRES_IN` | Token lifetime: seconds or a timespan like `7d` (default `7d`). |
 | `TRUST_PROXY` | Number of reverse-proxy hops to trust for client IPs. `0` when not behind a proxy. Must match your hosting setup, since rate limiting keys on the client IP. |
+| `CORS_ORIGIN` | Comma-separated origins allowed to call the API from a browser (the Vercel domain). Empty keeps the legacy allow-all behaviour; localhost dev origins are always allowed. |
 | `ADMIN_EMAIL` | Email of the admin account created by `npm run seed`. |
 | `ADMIN_PASSWORD` | Password of that admin account. Use a strong, unique value. |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Razorpay API keys (`rzp_test_…` or `rzp_live_…`). Set both or neither; when empty, only Cash on Delivery is offered. |
@@ -49,15 +50,43 @@ Set in `backend/.env` (never commit it). See `backend/.env.example`.
 
 Payments flow, webhooks and test-mode setup: [docs/payments.md](docs/payments.md).
 
-## Deploy (Render)
+## Deploy (frontend → Vercel, backend → Render)
 
-`render.yaml` defines one free Render web service that runs the API and serves the frontend from the same URL. Its root directory is `backend`; the build script also builds the repository-level Vite frontend. For an existing manually configured Render service, set **Root Directory** to `backend`, **Build Command** to `npm ci --omit=dev && npm run build`, and **Start Command** to `node server.js` (or sync the Blueprint).
+Both apps are deployed from this single repository, but independently. The existing MongoDB Atlas database is untouched — nothing is migrated or reset.
 
-1. In MongoDB Atlas, under **Network Access**, allow `0.0.0.0/0`. Render's free tier has no fixed IP.
-2. In Render, choose **New → Blueprint** and pick this repo. Enter the secret values when asked: `MONGO_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`. `ADMIN_EMAIL` and `ADMIN_PASSWORD` create the initial admin only when no admin account exists; they never reset an existing account. For an existing manually configured service, add these variables in the Render Dashboard.
-3. In the Razorpay dashboard, register the webhook at `https://<app>.onrender.com/api/payments/razorpay/webhook`. Use the same webhook secret and the events listed in [docs/payments.md](docs/payments.md).
+### Frontend on Vercel
 
-The Render service bootstraps the sample catalog only if the products collection is completely empty. It does not drop or modify existing store data. The free service sleeps when idle, so the first request after a while takes 30–50 seconds. Never run `npm run seed` against the production database.
+Import the repo with **Root Directory: `.`** (the repository root — the frontend `package.json`, `vite.config.mjs` and `vercel.json` all live there). `vercel.json` supplies:
+
+- Install Command: `npm ci`
+- Build Command: `npm run build`
+- Output Directory: `frontend/dist`
+- SPA rewrites: every path → `/index.html`, so refresh/direct navigation to `/account`, `/admin`, `/shop`, etc. works.
+
+Set this public variable in **Project Settings → Environment Variables** (Production **and** Preview):
+
+| Variable | Value |
+|---|---|
+| `VITE_API_URL` | `https://<your-render-service>.onrender.com/api` (no trailing slash) |
+
+`VITE_` variables are bundled into client JavaScript — never put a secret in one. See `frontend/.env.example`.
+
+### Backend on Render
+
+Use `render.yaml` (Blueprint) or configure the existing service manually:
+
+- Root Directory: `backend`
+- Build Command: `npm ci --omit=dev` (no frontend build — Vercel does that now)
+- Start Command: `node server.js`
+- Health Check Path: `/api/health` (returns `503` while the database is disconnected)
+
+Private variables, set in the Render Dashboard: `MONGO_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `CORS_ORIGIN`. Set `CORS_ORIGIN` to your Vercel origin(s), e.g. `https://your-app.vercel.app` (comma-separate multiple). Localhost dev origins are allowed automatically. `TRUST_PROXY=1`, `NODE_VERSION=22`, `NODE_ENV=production` and `JWT_EXPIRES_IN=7d` come from the Blueprint.
+
+Auth uses a Bearer token in `localStorage`, not cookies, so there is no cross-site cookie/`credentials` configuration to change.
+
+In MongoDB Atlas, under **Network Access**, allow Render's egress traffic (`0.0.0.0/0` on the free tier, which has no fixed IP). In the Razorpay dashboard, register the webhook at `https://<your-render-service>.onrender.com/api/payments/razorpay/webhook` with the events in [docs/payments.md](docs/payments.md).
+
+The API seeds the sample catalog only if the products collection is completely empty and creates the initial admin only when no admin exists; it never drops or rewrites existing store data. The free service sleeps when idle, so the first request after a while takes 30–50 seconds. Never run `npm run seed` against the production database.
 
 ## Test
 

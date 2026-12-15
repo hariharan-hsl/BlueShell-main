@@ -1,5 +1,6 @@
-# Render Blueprint: one free web service runs the Express API and serves the static frontend,
-# so the site and /api share one origin (no CORS, no separate API URL).
+# Render Blueprint: the Express API only. The storefront is deployed
+# separately to Vercel and calls this service via VITE_API_URL.
+# Keep the service name unchanged so the existing Render service/URL is reused.
 # Secrets use `sync: false`: Render asks for them when the Blueprint is created; they never live in this repo.
 services:
   - type: web
@@ -9,7 +10,7 @@ services:
     branch: main
     rootDir: backend
     autoDeploy: true
-    buildCommand: npm ci --omit=dev && npm run build
+    buildCommand: npm ci --omit=dev
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
@@ -23,6 +24,10 @@ services:
       # Render's load balancer is one hop in front of the app (used by the login rate limiter)
       - key: TRUST_PROXY
         value: "1"
+      # Comma-separated Vercel origin(s), e.g. https://your-app.vercel.app.
+      # Leave empty only if you still serve the frontend from Render's own origin.
+      - key: CORS_ORIGIN
+        sync: false
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: MONGO_URI
