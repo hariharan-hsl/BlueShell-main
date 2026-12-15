@@ -27,7 +27,9 @@ test("password cannot be changed through update queries", async () => {
   await expect(User.findByIdAndUpdate(user._id, { password: "plain" })).rejects.toThrow(/save\(\)/);
   await expect(User.updateOne({ _id: user._id }, { $set: { password: "plain" } })).rejects.toThrow(/save\(\)/);
   await expect(User.replaceOne({ _id: user._id }, { name: "x", email: "x@x.com", password: "plain" })).rejects.toThrow(/Replacing User documents is not allowed/);
-  await expect(User.updateOne({ _id: user._id }, [{ $set: { password: "plain" } }])).rejects.toThrow(/Pipeline updates are not allowed/);
+  /* Mongoose rejects array updates before hooks unless `updatePipeline` is set;
+     with it on, the schema guard is what must refuse the pipeline. */
+  await expect(User.updateOne({ _id: user._id }, [{ $set: { password: "plain" } }], { updatePipeline: true })).rejects.toThrow(/Pipeline updates are not allowed/);
   await expect(User.updateOne({ _id: user._id }, { $unset: { password: "" } })).rejects.toThrow(/save\(\)/);
   await expect(User.updateOne({ _id: user._id }, { $rename: { phone: "password" } })).rejects.toThrow(/save\(\)/);
   await expect(User.updateOne({ _id: user._id }, { $max: { password: "z" } })).rejects.toThrow(/save\(\)/);
