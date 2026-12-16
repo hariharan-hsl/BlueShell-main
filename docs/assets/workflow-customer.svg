@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 250" width="1040" height="250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2280ee"/>
+    </marker>
+  </defs>
+  <style>
+    .step{fill:#eaf3ff;stroke:#2280ee;stroke-width:2}
+    .num{font-size:22px;font-weight:700;fill:#ffffff}
+    .circ{fill:#2280ee}
+    .t{font-size:15px;font-weight:700;fill:#0d4fc4}
+    .s{font-size:12px;fill:#33415c}
+    .lane{font-size:15px;font-weight:700;fill:#5a6b7d;letter-spacing:3px}
+    .arrow{stroke:#2280ee;stroke-width:2.4;fill:none;marker-end:url(#a2)}
+  </style>
+  <rect width="1040" height="250" fill="#ffffff"/>
+  <text class="lane" x="40" y="44">CUSTOMER SHOPPING WORKFLOW</text>
+
+  <!-- steps -->
+  <g>
+    <rect class="step" x="30" y="80" width="130" height="120" rx="14"/>
+    <circle class="circ" cx="95" cy="104" r="14"/><text class="num" x="95" y="111" text-anchor="middle">1</text>
+    <text class="t" x="95" y="140" text-anchor="middle">Browse</text>
+    <text class="s" x="95" y="160" text-anchor="middle">Home hero rails,</text>
+    <text class="s" x="95" y="176" text-anchor="middle">shop filters, category</text>
+    <text class="s" x="95" y="192" text-anchor="middle">pages and quick view</text>
+  </g>
+  <path class="arrow" d="M160 140 L188 140"/>
+
+  <g>
+    <rect class="step" x="190" y="80" width="130" height="120" rx="14"/>
+    <circle class="circ" cx="255" cy="104" r="14"/><text class="num" x="255" y="111" text-anchor="middle">2</text>
+    <text class="t" x="255" y="140" text-anchor="middle">Save items</text>
+    <text class="s" x="255" y="160" text-anchor="middle">Add to cart or</text>
+    <text class="s" x="255" y="176" text-anchor="middle">wishlist — works</text>
+    <text class="s" x="255" y="192" text-anchor="middle">for guests too</text>
+  </g>
+  <path class="arrow" d="M320 140 L348 140"/>
+
+  <g>
+    <rect class="step" x="350" y="80" width="130" height="120" rx="14"/>
+    <circle class="circ" cx="415" cy="104" r="14"/><text class="num" x="415" y="111" text-anchor="middle">3</text>
+    <text class="t" x="415" y="140" text-anchor="middle">Sign in</text>
+    <text class="s" x="415" y="160" text-anchor="middle">JWT auth; profile</text>
+    <text class="s" x="415" y="176" text-anchor="middle">kept in the</text>
+    <text class="s" x="415" y="192" text-anchor="middle">Account page</text>
+  </g>
+  <path class="arrow" d="M480 140 L508 140"/>
+
+  <g>
+    <rect class="step" x="510" y="80" width="130" height="120" rx="14"/>
+    <circle class="circ" cx="575" cy="104" r="14"/><text class="num" x="575" y="111" text-anchor="middle">4</text>
+    <text class="t" x="575" y="140" text-anchor="middle">Checkout</text>
+    <text class="s" x="575" y="160" text-anchor="middle">Shipping address</text>
+    <text class="s" x="575" y="176" text-anchor="middle">+ payment</text>
+    <text class="s" x="575" y="192" text-anchor="middle">method choice</text>
+  </g>
+  <path class="arrow" d="M640 140 L668 140"/>
+
+  <g>
+    <rect class="step" x="670" y="80" width="130" height="120" rx="14"/>
+    <circle class="circ" cx="735" cy="104" r="14"/><text class="num" x="735" y="111" text-anchor="middle">5</text>
+    <text class="t" x="735" y="140" text-anchor="middle">Pay</text>
+    <text class="s" x="735" y="160" text-anchor="middle">Cash on Delivery</text>
+    <text class="s" x="735" y="176" text-anchor="middle">or Razorpay</text>
+    <text class="s" x="735" y="192" text-anchor="middle">online checkout</text>
+  </g>
+  <path class="arrow" d="M800 140 L828 140"/>
+
+  <g>
+    <rect class="step" x="830" y="80" width="150" height="120" rx="14"/>
+    <circle class="circ" cx="905" cy="104" r="14"/><text class="num" x="905" y="111" text-anchor="middle">6</text>
+    <text class="t" x="905" y="140" text-anchor="middle">Track &amp; manage</text>
+    <text class="s" x="905" y="160" text-anchor="middle">Order status, retry</text>
+    <text class="s" x="905" y="176" text-anchor="middle">payment, history</text>
+    <text class="s" x="905" y="192" text-anchor="middle">in the Account page</text>
+  </g>
+</svg>

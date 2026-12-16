@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" width="1040" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2280ee"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a94a6"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#eaf3ff;stroke:#2280ee;stroke-width:2;rx:14}
+    .boxalt{fill:#f2f6fb;stroke:#8a94a6;stroke-width:2;rx:14}
+    .title{font-size:19px;font-weight:700;fill:#0d4fc4}
+    .sub{font-size:13px;fill:#33415c}
+    .lbl{font-size:13px;font-weight:600;fill:#0d4fc4}
+    .lane{font-size:15px;font-weight:700;fill:#5a6b7d;letter-spacing:3px}
+    .line{stroke:#2280ee;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+    .lineg{stroke:#8a94a6;stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrowg)}
+  </style>
+
+  <rect x="0" y="0" width="1040" height="600" fill="#ffffff"/>
+  <text class="lane" x="40" y="46">SYSTEM ARCHITECTURE</text>
+
+  <!-- Browser -->
+  <rect class="box" x="290" y="70" width="460" height="104" rx="14"/>
+  <text class="title" x="520" y="106" text-anchor="middle">Customer browser</text>
+  <text class="sub" x="520" y="130" text-anchor="middle">React 19 SPA · React Router · Vite build · Bearer JWT in localStorage</text>
+  <text class="sub" x="520" y="152" text-anchor="middle">Storefront + Account + Admin dashboard (single app, route-level code splitting)</text>
+
+  <!-- Vercel -->
+  <rect class="box" x="120" y="250" width="330" height="118" rx="14"/>
+  <text class="title" x="285" y="286" text-anchor="middle">Vercel — frontend</text>
+  <text class="sub" x="285" y="310" text-anchor="middle">Serves frontend/dist (static)</text>
+  <text class="sub" x="285" y="330" text-anchor="middle">SPA rewrites → /index.html</text>
+  <text class="sub" x="285" y="350" text-anchor="middle">VITE_API_URL baked at build time</text>
+
+  <!-- Render -->
+  <rect class="box" x="590" y="250" width="330" height="118" rx="14"/>
+  <text class="title" x="755" y="286" text-anchor="middle">Render — Express API</text>
+  <text class="sub" x="755" y="310" text-anchor="middle">Node 22 · /api routes · Bearer auth</text>
+  <text class="sub" x="755" y="330" text-anchor="middle">Rate-limited auth endpoints</text>
+  <text class="sub" x="755" y="350" text-anchor="middle">Health check /api/health</text>
+
+  <!-- MongoDB -->
+  <rect class="boxalt" x="590" y="452" width="330" height="104" rx="14"/>
+  <text class="title" x="755" y="488" text-anchor="middle" fill="#33415c">MongoDB Atlas</text>
+  <text class="sub" x="755" y="512" text-anchor="middle">Mongoose models: Products, Categories, Banners,</text>
+  <text class="sub" x="755" y="532" text-anchor="middle">Users, Carts, Wishlists, Orders, Payments, WebhookEvents</text>
+
+  <!-- Razorpay -->
+  <rect class="boxalt" x="120" y="452" width="330" height="104" rx="14"/>
+  <text class="title" x="285" y="488" text-anchor="middle" fill="#33415c">Razorpay</text>
+  <text class="sub" x="285" y="512" text-anchor="middle">Standard Checkout (test / live keys)</text>
+  <text class="sub" x="285" y="532" text-anchor="middle">Signed webhooks: payment.captured · order.paid</text>
+
+  <!-- arrows -->
+  <path class="line" d="M470 140 L300 244"/>
+  <text class="lbl" x="332" y="196">HTTPS · loads the SPA</text>
+  <path class="line" d="M570 140 L740 244"/>
+  <text class="lbl" x="640" y="196">fetch /api/* · Authorization: Bearer</text>
+  <path class="line" d="M755 368 L755 448"/>
+  <text class="lbl" x="770" y="415">Mongoose queries</text>
+  <path class="lineg" d="M640 300 L455 300"/>
+  <text class="sub" x="548" y="292" text-anchor="middle">server-rendered fallback</text>
+  <path class="lineg" d="M285 452 C220 400 200 380 250 372"/>
+  <text class="sub" x="120" y="420">webhook POST + X-Razorpay-Signature</text>
+  <path class="lineg" d="M330 452 L620 415"/>
+  <text class="sub" x="430" y="445">order + verify calls (HMAC)</text>
+</svg>
